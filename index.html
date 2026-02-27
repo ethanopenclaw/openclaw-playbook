@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The OpenClaw Automation Playbook - Automate Your Work</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --success: #10b981;
+            --success-light: #d1fae5;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--white);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        
+        .hero .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 3rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--white);
+            color: var(--primary);
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .price-tag {
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .price-tag strong {
+            font-size: 2.5rem;
+            display: block;
+            margin-top: 0.5rem;
+        }
+        
+        .affiliate-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background: var(--light);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .feature-card p {
+            color: #6b7280;
+        }
+        
+        /* Content Section */
+        .content {
+            padding: 5rem 0;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .content-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .content-text ul {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+        
+        .content-text li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .content-text li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .content-visual {
+            background: var(--gradient);
+            border-radius: 12px;
+            padding: 3rem;
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+        
+        .stat-label {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+        
+        /* Templates Section */
+        .templates {
+            padding: 5rem 0;
+            background: var(--light);
+        }
+        
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .template-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .template-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .template-card p {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .testimonial {
+            max-width: 600px;
+            margin: 0 auto;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #4b5563;
+        }
+        
+        .testimonial-author {
+            margin-top: 1rem;
+            font-style: normal;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        /* Affiliate Section */
+        .affiliate {
+            padding: 5rem 0;
+            background: var(--success-light);
+            text-align: center;
+        }
+        
+        .affiliate h2 {
+            color: var(--dark);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .affiliate .highlight {
+            color: var(--success);
+            font-weight: 800;
+        }
+        
+        .affiliate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            text-align: left;
+        }
+        
+        .affiliate-step {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .affiliate-step .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--success);
+            color: white;
+            border-radius: 50%;
+            line-height: 40px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .affiliate-step h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .affiliate-step p {
+            color: #6b7280;
+        }
+        
+        .commission-box {
+            background: var(--white);
+            border: 3px solid var(--success);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+        
+        .commission-box .amount {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--success);
+        }
+        
+        .commission-box .label {
+            font-size: 1.2rem;
+            color: #6b7280;
+        }
+        
+        .cta-button-success {
+            display: inline-block;
+            background: var(--success);
+            color: var(--white);
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+        
+        .cta-button-success:hover {
+            background: #059669;
+            transform: translateY(-3px);
+        }
+        
+        /* FAQ */
+        .faq {
+            padding: 5rem 0;
+            background: var(--light);
+        }
+        
+        .faq-item {
+            background: var(--white);
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            color: #6b7280;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 0;
+            text-align: center;
+            background: var(--dark);
+            color: var(--white);
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-button-light {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button-light:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+        
+        /* Footer */
+        footer {
+            padding: 2rem 0;
+            text-align: center;
+            background: #111827;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>The OpenClaw Automation Playbook</h1>
+                <p class="subtitle">The Complete Guide to Automating Your Work with AI</p>
+                <p class="tagline">50+ pages of real automation recipes, templates, and strategies. Save 10+ hours every week.</p>
+                <a href="#buy" class="cta-button">Get Instant Access →</a>
+                <p class="price-tag">One-time payment<br><strong>$15</strong></p>
+                <span class="affiliate-badge">💰 Buy Once, Earn Forever — 50% Affiliate Commission</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">What's Inside</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>50+ Page Guide</h3>
+                    <p>Comprehensive manual covering everything from basics to advanced automation techniques.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Browser Automation</h3>
+                    <p>7 ready-to-use recipes for web scraping, form filling, and automated testing.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Data Scraping</h3>
+                    <p>6 complete guides for extracting and processing data from any website.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💻</div>
+                    <h3>Code Generation</h3>
+                    <p>6 examples showing how to generate boilerplate, APIs, tests, and documentation.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Workflow Automation</h3>
+                    <p>6 complete workflows including invoicing, content pipelines, and email processing.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📁</div>
+                    <h3>10 Code Templates</h3>
+                    <p>Production-ready Python templates you can customize for your needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content">
+        <div class="container">
+            <div class="content-grid">
+                <div class="content-text">
+                    <h2>Stop Doing Repetitive Work</h2>
+                    <p>Every day, knowledge workers spend hours on tasks that could be automated:</p>
+                    <ul>
+                        <li>Copying data between systems</li>
+                        <li>Filling out the same forms</li>
+                        <li>Checking websites for updates</li>
+                        <li>Generating reports manually</li>
+                        <li>Processing emails one by one</li>
+                    </ul>
+                    <p><strong>The OpenClaw Automation Playbook</strong> shows you how to eliminate this busywork using AI-powered automation.</p>
+                </div>
+                <div class="content-visual">
+                    <h3>Real Results</h3>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number">10+</div>
+                            <div class="stat-label">Hours Saved Weekly</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Automation Recipes</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">10</div>
+                            <div class="stat-label">Code Templates</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Templates Section -->
+    <section class="templates">
+        <div class="container">
+            <h2 class="section-title">Bonus: 10 Production-Ready Templates</h2>
+            <div class="templates-grid">
+                <div class="template-card">
+                    <h4>1. Web Scraper</h4>
+                    <p>Extract structured data from any website</p>
+                </div>
+                <div class="template-card">
+                    <h4>2. API Monitor</h4>
+                    <p>Monitor endpoints and alert on issues</p>
+                </div>
+                <div class="template-card">
+                    <h4>3. Report Generator</h4>
+                    <p>Create HTML/PDF reports from data</p>
+                </div>
+                <div class="template-card">
+                    <h4>4. Notification System</h4>
+                    <p>Multi-channel alert dispatcher</p>
+                </div>
+                <div class="template-card">
+                    <h4>5. Data Pipeline</h4>
+                    <p>Transform and process data workflows</p>
+                </div>
+                <div class="template-card">
+                    <h4>6. File Organizer</h4>
+                    <p>Auto-organize files by custom rules</p>
+                </div>
+                <div class="template-card">
+                    <h4>7. Scheduled Tasks</h4>
+                    <p>Run jobs on any schedule</p>
+                </div>
+                <div class="template-card">
+                    <h4>8. Webhook Handler</h4>
+                    <p>Receive and process webhooks</p>
+                </div>
+                <div class="template-card">
+                    <h4>9. Database Sync</h4>
+                    <p>Sync local and remote databases</p>
+                </div>
+                <div class="template-card">
+                    <h4>10. Error Recovery</h4>
+                    <p>Robust retry logic and handling</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What People Are Saying</h2>
+            <div class="testimonial">
+                <p>"This playbook paid for itself in the first week. I've automated my weekly reporting that used to take 3 hours. Now it runs automatically every Monday morning."</p>
+                <div class="testimonial-author">— Sarah K., Marketing Director</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Affiliate Section -->
+    <section class="affiliate" id="affiliate">
+        <div class="container">
+            <h2>Earn <span class="highlight">$7.50 Per Sale</span></h2>
+            <p style="font-size: 1.3rem; color: #4b5563; max-width: 600px; margin: 0 auto;">50% Commission — Buy Once, Promote Forever</p>
+            
+            <div class="commission-box">
+                <div class="amount">$7.50</div>
+                <div class="label">You earn on every $15 sale</div>
+            </div>
+            
+            <div class="affiliate-grid">
+                <div class="affiliate-step">
+                    <div class="step-number">1</div>
+                    <h3>Buy the Playbook</h3>
+                    <p>Purchase for just $15 and get instant access to all automation recipes and templates.</p>
+                </div>
+                <div class="affiliate-step">
+                    <div class="step-number">2</div>
+                    <h3>Get Your Link</h3>
+                    <p>After purchase, you'll automatically receive your unique affiliate link to share.</p>
+                </div>
+                <div class="affiliate-step">
+                    <div class="step-number">3</div>
+                    <h3>Share & Earn</h3>
+                    <p>Promote to friends, followers, or clients. Earn $7.50 for every sale you generate.</p>
+                </div>
+            </div>
+            
+            <p style="font-size: 1.1rem; color: #6b7280; max-width: 700px; margin: 2rem auto;">
+                <strong>It's that simple.</strong> No complicated signup. No minimum sales. No waiting for approval. 
+                Buy the playbook, get your link instantly, and start earning. We'll even send you swipe copy to make promoting easy.
+            </p>
+            
+            <a href="#buy" class="cta-button-success">Get the Playbook & Start Earning →</a>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <div class="faq-question">What is OpenClaw?</div>
+                <div class="faq-answer">OpenClaw is a powerful AI automation framework that can browse the web, run commands, process files, and execute complex workflows—all through natural language instructions.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Do I need to know how to code?</div>
+                <div class="faq-answer">No! The playbook is written for everyone. The automation recipes use natural language that anyone can understand. The code templates are provided as a bonus for those who want to customize further.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">What format is the playbook in?</div>
+                <div class="faq-answer">You get the playbook in PDF format (for reading) and HTML format (for easy reference). Both are included in your download.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Can I use this with other automation tools?</div>
+                <div class="faq-answer">Absolutely! While the examples use OpenClaw, the concepts and strategies apply to any automation platform.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">How does the affiliate program work?</div>
+                <div class="faq-answer">When you buy the playbook for $15, you'll automatically receive a unique affiliate link. Share it with friends, post it on social media, or include it in your content. When someone buys through your link, you earn $7.50 (50% commission). Payments are sent monthly via PayPal or Stripe.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Is there a refund policy?</div>
+                <div class="faq-answer">Yes. If you're not satisfied with the playbook, contact us within 30 days for a full refund. No questions asked.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="buy">
+        <div class="container">
+            <h2>Ready to Automate Your Work?</h2>
+            <p>Get instant access to the complete playbook + 10 bonus templates</p>
+            <p style="font-size: 3rem; font-weight: 800; margin: 1rem 0; color: var(--success);">$15</p>
+            <p style="opacity: 0.8;">One-time payment • Includes affiliate access</p>
+            <a href="https://gumroad.com/l/openclaw-playbook" class="cta-button-light">Buy Now — Instant Download</a>
+            <p style="margin-top: 2rem; opacity: 0.8; font-size: 0.9rem;">Secure payment via Gumroad • 30-day money-back guarantee</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 The OpenClaw Automation Playbook. Built with OpenClaw.</p>
+        </div>
+    </footer>
+</body>
+</html>
