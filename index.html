@@ -3,264 +3,509 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OpenClaw Automation Playbook — Cut Your Busywork by 80%</title>
+    <title>OpenClaw Playbook — Cut Your Busywork by 80%</title>
     <meta name="description" content="50+ automation recipes and 10 production-ready templates. No coding required. Join 500+ professionals already saving 10+ hours weekly.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --indigo-50: #eef2ff; --indigo-100: #e0e7ff; --indigo-500: #6366f1;
-            --indigo-600: #4f46e5; --indigo-700: #4338ca;
-            --slate-50: #f8fafc; --slate-100: #f1f5f9; --slate-200: #e2e8f0;
-            --slate-300: #cbd5e1; --slate-400: #94a3b8; --slate-500: #64748b;
-            --slate-600: #475569; --slate-700: #334155; --slate-800: #1e293b;
-            --slate-900: #0f172a;
-            --emerald-500: #10b981; --amber-500: #f59e0b;
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-tertiary: #1a1a25;
+            --bg-card: #151520;
+            --border-color: #2a2a3a;
+            --border-hover: #3a3a50;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6a6a80;
+            --accent-indigo: #6366f1;
+            --accent-cyan: #22d3ee;
+            --accent-emerald: #10b981;
+            --accent-purple: #a855f7;
+            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #22d3ee 100%);
         }
+        
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            line-height: 1.6; color: var(--slate-800); background: #fff;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-primary);
             -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
+        
+        .ambient-glow {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.15), transparent),
+                        radial-gradient(ellipse 50% 30% at 80% 40%, rgba(168, 85, 247, 0.1), transparent);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .grid-pattern {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        /* Navigation */
         .nav {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-            background: rgba(255,255,255,0.92); backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--slate-200);
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
         }
+        
         .nav-inner {
-            max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem;
-            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
+        
         .nav-logo {
-            font-weight: 800; font-size: 1.25rem; color: var(--slate-900);
-            display: flex; align-items: center; gap: 0.5rem; text-decoration: none;
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            text-decoration: none;
         }
+        
         .nav-logo-icon {
-            width: 32px; height: 32px;
-            background: linear-gradient(135deg, var(--indigo-500), var(--indigo-700));
-            border-radius: 8px; display: flex; align-items: center; justify-content: center;
-            color: white; font-weight: 700;
+            width: 36px; height: 36px;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
         }
+        
         .nav-cta {
-            background: var(--slate-900); color: white; padding: 0.625rem 1.25rem;
-            border-radius: 8px; font-weight: 600; font-size: 0.875rem;
-            text-decoration: none; transition: all 0.2s ease;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.625rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
         }
-        .nav-cta:hover { background: var(--slate-800); transform: translateY(-1px); }
+        
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
+        }
+        
+        /* Hero */
         .hero {
-            padding: 10rem 1.5rem 6rem;
-            background: linear-gradient(180deg, var(--indigo-50) 0%, white 50%);
-            position: relative; overflow: hidden;
+            padding: 8rem 1.5rem 5rem;
         }
+        
         .hero-grid {
-            max-width: 1200px; margin: 0 auto;
-            display: grid; grid-template-columns: 1.1fr 0.9fr;
-            gap: 4rem; align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
         }
+        
         .hero-badge {
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            background: white; border: 1px solid var(--slate-200);
-            padding: 0.5rem 1rem; border-radius: 100px;
-            font-size: 0.875rem; font-weight: 500; color: var(--slate-600);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--accent-indigo);
             margin-bottom: 1.5rem;
         }
-        .hero-badge-dot {
-            width: 8px; height: 8px; background: var(--emerald-500);
-            border-radius: 50%; animation: pulse 2s ease-in-out infinite;
-        }
-        @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.1); } }
+        
         .hero h1 {
-            font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800;
-            line-height: 1.05; color: var(--slate-900);
-            margin-bottom: 1.25rem; letter-spacing: -0.02em;
+            font-size: clamp(2.75rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.02em;
         }
+        
         .hero h1 .highlight {
-            background: linear-gradient(135deg, var(--indigo-600), var(--indigo-500));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
+        
         .hero-subtitle {
-            font-size: clamp(1.125rem, 2vw, 1.35rem); color: var(--slate-600);
-            margin-bottom: 2rem; line-height: 1.6; max-width: 540px;
+            font-size: clamp(1.0625rem, 2vw, 1.25rem);
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            max-width: 540px;
         }
-        .hero-cta-group { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+        
         .btn-primary {
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            background: linear-gradient(135deg, var(--indigo-600), var(--indigo-700));
-            color: white; padding: 1rem 2rem; font-size: 1.0625rem;
-            font-weight: 600; text-decoration: none; border-radius: 12px;
-            box-shadow: 0 4px 14px rgba(79,70,229,0.35);
-            transition: all 0.2s ease; border: none; cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
         }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(79,70,229,0.45); }
-        .btn-secondary {
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            background: white; color: var(--slate-700); padding: 1rem 2rem;
-            font-size: 1.0625rem; font-weight: 600; text-decoration: none;
-            border-radius: 12px; border: 1px solid var(--slate-300);
-            transition: all 0.2s ease;
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.4);
         }
-        .btn-secondary:hover { background: var(--slate-50); border-color: var(--slate-400); }
+        
         .hero-trust {
-            display: flex; align-items: center; gap: 1rem;
-            padding-top: 1.5rem; border-top: 1px solid var(--slate-200);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
         }
-        .trust-avatars { display: flex; }
+        
         .trust-avatar {
-            width: 40px; height: 40px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--indigo-500), var(--indigo-700));
-            border: 3px solid white; margin-left: -12px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.75rem; font-weight: 700; color: white;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--bg-primary);
+            margin-left: -10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: white;
         }
-        .trust-avatar:first-child { margin-left: 0; }
-        .trust-text { font-size: 0.9375rem; color: var(--slate-600); }
-        .trust-text strong { color: var(--slate-900); font-weight: 600; }
+        
+        .trust-avatar:first-child { margin-left: 0; background: var(--accent-indigo); }
+        .trust-avatar:nth-child(2) { background: var(--accent-purple); }
+        .trust-avatar:nth-child(3) { background: var(--accent-cyan); color: var(--bg-primary); }
+        .trust-avatar:nth-child(4) { background: var(--accent-emerald); }
+        
+        .trust-text { font-size: 0.9375rem; color: var(--text-secondary); }
+        .trust-text strong { color: var(--text-primary); }
+        
+        /* Code Window */
         .code-window {
-            background: var(--slate-900); border-radius: 16px; overflow: hidden;
-            box-shadow: 0 25px 50px -12px rgba(15,23,42,0.4);
-            border: 1px solid var(--slate-700);
-            transform: perspective(1000px) rotateY(-5deg) rotateX(2deg);
-            transition: transform 0.3s ease;
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 25px 80px -20px rgba(0, 0, 0, 0.5);
         }
-        .code-window:hover { transform: perspective(1000px) rotateY(-2deg) rotateX(1deg); }
+        
+        .code-tabs {
+            display: flex;
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 0.5rem;
+        }
+        
+        .code-tab {
+            padding: 0.75rem 1rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+        }
+        
+        .code-tab:hover { color: var(--text-secondary); }
+        .code-tab.active {
+            color: var(--accent-cyan);
+            border-bottom-color: var(--accent-cyan);
+        }
+        
         .code-header {
-            display: flex; align-items: center; gap: 0.5rem;
-            padding: 0.875rem 1.25rem; background: var(--slate-800);
-            border-bottom: 1px solid var(--slate-700);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1rem;
         }
+        
         .code-dot { width: 12px; height: 12px; border-radius: 50%; }
-        .code-dot.red { background: #ef4444; }
-        .code-dot.yellow { background: #f59e0b; }
-        .code-dot.green { background: #10b981; }
+        .code-dot.red { background: #ff5f57; }
+        .code-dot.yellow { background: #febc2e; }
+        .code-dot.green { background: #28c840; }
+        
         .code-title {
-            margin-left: 0.75rem; font-size: 0.8rem; color: var(--slate-400);
+            margin-left: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
             font-family: 'JetBrains Mono', monospace;
         }
+        
         .code-body {
-            padding: 1.5rem; font-family: 'JetBrains Mono', monospace;
-            font-size: 0.875rem; line-height: 1.8; color: var(--slate-300);
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8125rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
         }
+        
         .code-keyword { color: #c084fc; }
         .code-string { color: #86efac; }
-        .code-comment { color: #64748b; }
+        .code-comment { color: var(--text-muted); }
         .code-function { color: #60a5fa; }
-        .logo-bar { padding: 2.5rem 1.5rem; background: var(--slate-50); border-bottom: 1px solid var(--slate-200); }
-        .logo-bar-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
-        .logo-bar-text { font-size: 0.875rem; color: var(--slate-500); margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 500; }
-        .logos { display: flex; justify-content: center; align-items: center; gap: 3rem; flex-wrap: wrap; opacity: 0.6; }
-        .logo-item { font-size: 1.25rem; font-weight: 700; color: var(--slate-600); }
+        
+        /* Sections */
         section { padding: 6rem 1.5rem; }
-        .section-header { text-align: center; max-width: 640px; margin: 0 auto 4rem; }
-        .section-label { display: inline-block; color: var(--indigo-600); font-weight: 600; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; }
-        .section-title { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; color: var(--slate-900); margin-bottom: 1rem; letter-spacing: -0.02em; }
-        .section-subtitle { font-size: 1.1875rem; color: var(--slate-600); line-height: 1.6; }
-        .pain-points { background: white; }
-        .pain-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-        .pain-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 16px; padding: 2rem; transition: all 0.3s ease; }
-        .pain-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); border-color: var(--slate-300); }
-        .pain-icon { width: 48px; height: 48px; background: white; border: 1px solid var(--slate-200); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.25rem; }
-        .pain-card h3 { font-size: 1.125rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.5rem; }
-        .pain-card p { color: var(--slate-600); font-size: 0.9375rem; line-height: 1.6; }
-        .stats-bar { background: linear-gradient(135deg, var(--indigo-600), var(--indigo-700)); padding: 4rem 1.5rem; }
-        .stats-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; text-align: center; }
-        .stat-item h3 { font-size: 3.5rem; font-weight: 800; color: white; line-height: 1; margin-bottom: 0.5rem; }
-        .stat-item p { color: rgba(255,255,255,0.8); font-size: 1.0625rem; }
-        .content-section { background: white; }
-        .chapters-grid { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
-        .chapter-card { background: white; border: 1px solid var(--slate-200); border-radius: 12px; padding: 1.5rem 2rem; display: flex; align-items: center; gap: 1.5rem; transition: all 0.2s ease; }
-        .chapter-card:hover { border-color: var(--indigo-200); background: var(--indigo-50); transform: translateX(8px); }
-        .chapter-num { width: 44px; height: 44px; background: linear-gradient(135deg, var(--indigo-600), var(--indigo-700)); color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9375rem; flex-shrink: 0; }
-        .chapter-content { flex: 1; }
-        .chapter-content h4 { font-size: 1.125rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.25rem; }
-        .chapter-content p { font-size: 0.9375rem; color: var(--slate-600); }
-        .chapter-meta { font-size: 0.875rem; color: var(--indigo-600); font-weight: 600; white-space: nowrap; }
-        .templates-section { background: var(--slate-50); }
-        .templates-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
-        .template-card { background: white; border: 1px solid var(--slate-200); border-radius: 12px; padding: 1.5rem 1rem; text-align: center; transition: all 0.2s ease; }
-        .template-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); border-color: var(--indigo-200); }
-        .template-icon { width: 48px; height: 48px; background: linear-gradient(135deg, var(--indigo-50), var(--indigo-100)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 1rem; }
-        .template-card h4 { font-size: 0.9375rem; font-weight: 600; color: var(--slate-900); margin-bottom: 0.25rem; }
-        .template-card p { font-size: 0.8125rem; color: var(--slate-500); }
-        .templates-cta { text-align: center; margin-top: 2.5rem; }
-        .testimonials { background: var(--slate-900); color: white; }
-        .testimonials .section-title { color: white; }
-        .testimonials .section-subtitle { color: var(--slate-400); }
-        .testimonials .section-label { color: var(--indigo-400); }
-        .testimonials-grid { max-width: 1200px; margin: 0 auto 3rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-        .testimonial-card { background: var(--slate-800); border: 1px solid var(--slate-700); border-radius: 16px; padding: 2rem; transition: all 0.3s ease; }
-        .testimonial-card:hover { border-color: var(--slate-600); transform: translateY(-4px); }
-        .testimonial-stars { color: var(--amber-500); font-size: 1rem; margin-bottom: 1rem; }
-        .testimonial-text { font-size: 1rem; color: var(--slate-300); line-height: 1.7; margin-bottom: 1.5rem; }
-        .testimonial-author { display: flex; align-items: center; gap: 1rem; }
-        .author-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--indigo-500), var(--indigo-700)); display: flex; align-items: center; justify-content: center; font-weight: 700; color: white; font-size: 0.875rem; }
-        .author-info h4 { font-weight: 600; color: white; font-size: 0.9375rem; }
-        .author-info p { font-size: 0.875rem; color: var(--slate-500); }
-        .trust-badges { max-width: 800px; margin: 0 auto; display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; padding-top: 3rem; border-top: 1px solid var(--slate-700); }
-        .trust-badge { display: flex; align-items: center; gap: 0.5rem; color: var(--slate-400); font-size: 0.9375rem; }
-        .pricing { background: white; }
-        .pricing-grid { max-width: 500px; margin: 0 auto; }
-        .pricing-card { background: white; border: 2px solid var(--indigo-500); border-radius: 24px; padding: 2.5rem; position: relative; box-shadow: 0 20px 40px rgba(79,70,229,0.15); }
-        .pricing-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, var(--indigo-600), var(--indigo-700)); color: white; padding: 0.5rem 1.5rem; border-radius: 50px; font-size: 0.8125rem; font-weight: 600; }
-        .pricing-card h3 { font-size: 1.5rem; color: var(--slate-900); margin-bottom: 0.5rem; text-align: center; }
-        .pricing-desc { color: var(--slate-500); font-size: 0.9375rem; margin-bottom: 1.5rem; text-align: center; }
-        .price { text-align: center; margin-bottom: 1.5rem; }
-        .price-amount { font-size: 4rem; font-weight: 800; color: var(--slate-900); line-height: 1; }
-        .price-amount span { font-size: 1.5rem; vertical-align: super; color: var(--slate-500); }
-        .price-original { font-size: 1.25rem; color: var(--slate-400); text-decoration: line-through; margin-left: 0.5rem; }
-        .price-compare { color: var(--emerald-600); font-size: 0.9375rem; font-weight: 600; margin-top: 0.5rem; }
-        .pricing-features { margin: 1.5rem 0; }
-        .pricing-features li { list-style: none; padding: 0.625rem 0; padding-left: 1.75rem; position: relative; color: var(--slate-700); font-size: 0.9375rem; border-bottom: 1px solid var(--slate-100); }
-        .pricing-features li::before { content: '✓'; position: absolute; left: 0; color: var(--emerald-500); font-weight: 700; }
-        .pricing-features li:last-child { border-bottom: none; }
-        .pricing-cta { display: block; background: linear-gradient(135deg, var(--indigo-600), var(--indigo-700)); color: white; padding: 1rem; font-size: 1.0625rem; font-weight: 600; text-decoration: none; border-radius: 12px; text-align: center; transition: all 0.2s ease; box-shadow: 0 4px 14px rgba(79,70,229,0.35); }
-        .pricing-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(79,70,229,0.45); }
-        .guarantee { display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-size: 0.875rem; color: var(--slate-500); margin-top: 1.25rem; }
-        .faq { background: var(--slate-50); }
-        .faq-list { max-width: 768px; margin: 0 auto; }
-        .faq-item { background: white; border: 1px solid var(--slate-200); border-radius: 12px; margin-bottom: 0.75rem; overflow: hidden; }
-        .faq-question { padding: 1.25rem 1.5rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; color: var(--slate-900); font-size: 1.0625rem; transition: background 0.2s ease; }
-        .faq-question:hover { background: var(--slate-50); }
-        .faq-icon { width: 20px; height: 20px; transition: transform 0.3s ease; color: var(--slate-400); }
-        .faq-item.active .faq-icon { transform: rotate(180deg); color: var(--indigo-600); }
-        .faq-answer { padding: 0 1.5rem; color: var(--slate-600); line-height: 1.7; max-height: 0; overflow: hidden; transition: all 0.3s ease; }
-        .faq-item.active .faq-answer { padding-bottom: 1.5rem; max-height: 300px; }
-        .final-cta { background: linear-gradient(135deg, var(--slate-900), var(--indigo-900)); padding: 6rem 1.5rem; text-align: center; position: relative; overflow: hidden; }
-        .final-cta::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 50% 0%, rgba(99,102,241,0.2) 0%, transparent 50%); }
-        .final-cta-content { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
-        .final-cta h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: white; margin-bottom: 1rem; }
-        .final-cta > div > p { font-size: 1.1875rem; color: var(--slate-400); margin-bottom: 2rem; }
-        .final-cta-price { font-size: 3.5rem; font-weight: 800; color: white; margin-bottom: 0.5rem; }
-        .final-cta-price .old { font-size: 1.5rem; color: var(--slate-500); text-decoration: line-through; margin-right: 0.75rem; vertical-align: middle; }
-        .final-cta-note { color: var(--slate-400); margin-bottom: 2rem; font-size: 0.9375rem; }
-        .final-cta-btn { display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, var(--indigo-500), var(--indigo-600)); color: white; padding: 1.25rem 2.5rem; font-size: 1.125rem; font-weight: 600; text-decoration: none; border-radius: 12px; box-shadow: 0 4px 20px rgba(99,102,241,0.4); transition: all 0.2s ease; }
-        .final-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(99,102,241,0.5); }
-        .final-cta-guarantee { margin-top: 1.5rem; color: var(--slate-500); font-size: 0.9375rem; }
-        .footer { padding: 3rem 1.5rem; background: var(--slate-950); color: var(--slate-500); text-align: center; }
-        .footer p { font-size: 0.9375rem; }
+        
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 4rem;
+        }
+        
+        .section-label {
+            display: inline-block;
+            color: var(--accent-cyan);
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 1rem;
+            padding: 0.375rem 0.875rem;
+            background: rgba(34, 211, 238, 0.1);
+            border-radius: 100px;
+        }
+        
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        
+        /* Cards */
+        .bg-secondary { background: var(--bg-secondary); }
+        
+        .card-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .card-icon {
+            width: 48px; height: 48px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+        
+        .card h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--gradient-primary);
+            padding: 4rem 1.5rem;
+        }
+        
+        .stats-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+        
+        .stat-item h3 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-item p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9375rem;
+            font-weight: 500;
+        }
+        
+        /* Pricing */
+        .pricing-card {
+            max-width: 480px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+        }
+        
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            border-radius: 24px 24px 0 0;
+        }
+        
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.375rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        
+        .price {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .price-amount {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+        
+        .price-amount span {
+            font-size: 1.5rem;
+            vertical-align: super;
+            color: var(--text-muted);
+        }
+        
+        .price-original {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            margin-left: 0.5rem;
+        }
+        
+        .feature-list {
+            margin: 2rem 0;
+            list-style: none;
+        }
+        
+        .feature-list li {
+            padding: 0.75rem 0;
+            padding-left: 1.75rem;
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-emerald);
+            font-weight: 700;
+        }
+        
+        .feature-list li:last-child { border-bottom: none; }
+        
+        /* Footer */
+        .footer {
+            padding: 3rem 1.5rem;
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+        
+        .footer p {
+            font-size: 0.9375rem;
+            color: var(--text-muted);
+        }
+        
+        /* Responsive */
         @media (max-width: 1024px) {
             .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
-            .hero-visual { order: -1; }
-            .code-window { transform: none; max-width: 600px; margin: 0 auto; }
-            .pain-grid { grid-template-columns: repeat(2, 1fr); }
-            .templates-grid { grid-template-columns: repeat(3, 1fr); }
-            .testimonials-grid { grid-template-columns: 1fr; }
+            .card-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
         }
+        
         @media (max-width: 768px) {
-            .hero { padding: 7rem 1rem 4rem; }
+            .hero { padding: 6rem 1rem 4rem; }
             section { padding: 4rem 1rem; }
-            .pain-grid { grid-template-columns: 1fr; }
-            .templates-grid { grid-template-columns: repeat(2, 1fr); }
-            .stats-grid { grid-template-columns: 1fr; gap: 2rem; }
-            .stat-item h3 { font-size: 2.5rem; }
+            .card-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
+    <div class="ambient-glow"></div>
+    <div class="grid-pattern"></div>
+    
     <nav class="nav">
         <div class="nav-inner">
             <a href="#" class="nav-logo">
@@ -274,16 +519,10 @@
     <section class="hero">
         <div class="hero-grid">
             <div class="hero-content">
-                <div class="hero-badge">
-                    <span class="hero-badge-dot"></span>
-                    <span>Updated for 2025</span>
-                </div>
+                <div class="hero-badge">Updated for 2025</div>
                 <h1>Cut Your Busywork by <span class="highlight">80%</span> With Automation</h1>
-                <p class="hero-subtitle">50+ proven automation recipes and 10 production-ready templates. No coding required. Join 500+ professionals already saving 10+ hours every week.</p>
-                <div class="hero-cta-group">
-                    <a href="#pricing" class="btn-primary">Get Instant Access →</a>
-                    <a href="#inside" class="btn-secondary">See What's Inside</a>
-                </div>
+                <p class="hero-subtitle">50+ proven automation recipes and 10 production-ready templates. No coding required. Join 500+ professionals already saving 10+ hours weekly.</p>
+                <a href="#pricing" class="btn-primary">Get Instant Access →</a>
                 <div class="hero-trust">
                     <div class="trust-avatars">
                         <div class="trust-avatar">JD</div>
@@ -296,75 +535,67 @@
             </div>
             <div class="hero-visual">
                 <div class="code-window">
+                    <div class="code-tabs">
+                        <button class="code-tab active">JavaScript</button>
+                        <button class="code-tab">Python</button>
+                        <button class="code-tab">cURL</button>
+                    </div>
                     <div class="code-header">
                         <div class="code-dot red"></div>
                         <div class="code-dot yellow"></div>
                         <div class="code-dot green"></div>
-                        <span class="code-title">weekly_report.py</span>
+                        <span class="code-title">weekly_report.js</span>
                     </div>
                     <div class="code-body">
-                        <span class="code-comment"># Automate your weekly reports</span><br><br>
-                        <span class="code-keyword">from</span> openclaw <span class="code-keyword">import</span> automation<br><br>
-                        <span class="code-comment"># 1. Gather data from anywhere</span><br>
-                        data = automation.<span class="code-function">collect_metrics</span>()<br><br>
-                        <span class="code-comment"># 2. Generate insights with AI</span><br>
-                        report = automation.<span class="code-function">create_report</span>(data)<br><br>
-                        <span class="code-comment"># 3. Send to your team</span><br>
-                        automation.<span class="code-function">email_stakeholders</span>(report)<br><br>
-                        <span class="code-comment"># Time saved: 3 hours → 0</span>
+                        <span class="code-comment">// Automate your weekly reports</span><br><br>
+                        <span class="code-keyword">import</span> { automation } <span class="code-keyword">from</span> <span class="code-string">'@openclaw/core'</span>;<br><br>
+                        <span class="code-comment">// 1. Gather data from anywhere</span><br>
+                        <span class="code-keyword">const</span> data = <span class="code-keyword">await</span> automation.<span class="code-function">collectMetrics</span>();<br><br>
+                        <span class="code-comment">// 2. Generate insights with AI</span><br>
+                        <span class="code-keyword">const</span> report = <span class="code-keyword">await</span> automation.<span class="code-function">createReport</span>(data);<br><br>
+                        <span class="code-comment">// 3. Send to your team</span><br>
+                        <span class="code-keyword">await</span> automation.<span class="code-function">emailStakeholders</span>(report);<br><br>
+                        <span class="code-comment">// Time saved: 3 hours → 0</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="logo-bar">
-        <div class="logo-bar-inner">
-            <p class="logo-bar-text">Trusted by professionals at</p>
-            <div class="logos">
-                <span class="logo-item">Google</span>
-                <span class="logo-item">Meta</span>
-                <span class="logo-item">Stripe</span>
-                <span class="logo-item">Notion</span>
-                <span class="logo-item">Figma</span>
-            </div>
-        </div>
-    </section>
-
-    <section class="pain-points" id="problem">
+    <section class="bg-secondary">
         <div class="section-header">
             <span class="section-label">The Problem</span>
             <h2 class="section-title">Still Doing Work That Could Be Automated?</h2>
             <p class="section-subtitle">Every day, knowledge workers waste hours on repetitive tasks that should run themselves.</p>
         </div>
-        <div class="pain-grid">
-            <div class="pain-card">
-                <div class="pain-icon">⏰</div>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon">⏰</div>
                 <h3>Endless Copy-Paste</h3>
                 <p>Manually moving data between apps, spreadsheets, and systems</p>
             </div>
-            <div class="pain-card">
-                <div class="pain-icon">📧</div>
+            <div class="card">
+                <div class="card-icon">📧</div>
                 <h3>Inbox Overload</h3>
                 <p>Processing emails, attachments, and notifications one by one</p>
             </div>
-            <div class="pain-card">
-                <div class="pain-icon">📊</div>
+            <div class="card">
+                <div class="card-icon">📊</div>
                 <h3>Manual Reporting</h3>
                 <p>Creating the same weekly reports and dashboards from scratch</p>
             </div>
-            <div class="pain-card">
-                <div class="pain-icon">🔄</div>
+            <div class="card">
+                <div class="card-icon">🔄</div>
                 <h3>Website Checking</h3>
                 <p>Manually monitoring sites for updates, prices, or changes</p>
             </div>
-            <div class="pain-card">
-                <div class="pain-icon">📝</div>
+            <div class="card">
+                <div class="card-icon">📝</div>
                 <h3>Form Filling</h3>
                 <p>Entering the same data into forms and systems repeatedly</p>
             </div>
-            <div class="pain-card">
-                <div class="pain-icon">😰</div>
+            <div class="card">
+                <div class="card-icon">😰</div>
                 <h3>Context Switching</h3>
                 <p>Jumping between tools kills productivity and deep focus</p>
             </div>
@@ -385,276 +616,36 @@
                 <h3>50+</h3>
                 <p>Automation Recipes</p>
             </div>
-        </div>
-    </section>
-
-    <section class="content-section" id="inside">
-        <div class="section-header">
-            <span class="section-label">What's Inside</span>
-            <h2 class="section-title">A Complete Automation System</h2>
-            <p class="section-subtitle">Six comprehensive chapters covering every aspect of modern automation. Each includes step-by-step instructions and real examples.</p>
-        </div>
-        <div class="chapters-grid">
-            <div class="chapter-card">
-                <div class="chapter-num">01</div>
-                <div class="chapter-content">
-                    <h4>Automation Fundamentals</h4>
-                    <p>Learn the core principles of effective automation and how to identify what to automate first</p>
-                </div>
-                <span class="chapter-meta">8 recipes</span>
-            </div>
-            <div class="chapter-card">
-                <div class="chapter-num">02</div>
-                <div class="chapter-content">
-                    <h4>Browser Automation</h4>
-                    <p>7 complete recipes for web scraping, form filling, and automated testing</p>
-                </div>
-                <span class="chapter-meta">7 recipes</span>
-            </div>
-            <div class="chapter-card">
-                <div class="chapter-num">03</div>
-                <div class="chapter-content">
-                    <h4>Data Extraction</h4>
-                    <p>6 proven strategies for pulling structured data from any source</p>
-                </div>
-                <span class="chapter-meta">6 recipes</span>
-            </div>
-            <div class="chapter-card">
-                <div class="chapter-num">04</div>
-                <div class="chapter-content">
-                    <h4>Code Generation</h4>
-                    <p>6 examples showing how to generate boilerplate, APIs, and docs with AI</p>
-                </div>
-                <span class="chapter-meta">6 recipes</span>
-            </div>
-            <div class="chapter-card">
-                <div class="chapter-num">05</div>
-                <div class="chapter-content">
-                    <h4>Workflow Automation</h4>
-                    <p>6 complete workflows including invoicing, content pipelines, and email</p>
-                </div>
-                <span class="chapter-meta">6 recipes</span>
-            </div>
-            <div class="chapter-card">
-                <div class="chapter-num">06</div>
-                <div class="chapter-content">
-                    <h4>Advanced Techniques</h4>
-                    <p>Error handling, scheduling, monitoring, and scaling your automations</p>
-                </div>
-                <span class="chapter-meta">Pro tips</span>
+            <div class="stat-item">
+                <h3>10</h3>
+                <p>Code Templates</p>
             </div>
         </div>
     </section>
 
-    <section class="templates-section" id="templates">
-        <div class="section-header">
-            <span class="section-label">Bonus Templates</span>
-            <h2 class="section-title">10 Production-Ready Templates Included</h2>
-            <p class="section-subtitle">Copy, paste, and customize these templates for your own automations. All included free.</p>
-        </div>
-        <div class="templates-grid">
-            <div class="template-card">
-                <div class="template-icon">🕷️</div>
-                <h4>Web Scraper</h4>
-                <p>Extract any data</p>
-            </div>
-            <div class="template-card">
-                <div class="template-icon">📡</div>
-                <h4>API Monitor</h4>
-                <p>Alert on issues</p>
-            </div>
-            <div class="template-card">
-                <div class="template-icon">📄</div>
-                <h4>Report Generator</h4>
-                <p>HTML/PDF reports</p>
-            </div>
-            <div class="template-card">
-                <div class="template-icon">🔔</div>
-                <h4>Notifications</h4>
-                <p>Multi-channel alerts</p>
-            </div>
-            <div class="template-card">
-                <div class="template-icon">📊</div>
-                <h4>Data Pipeline</h4>
-                <p>Transform & process</p>
-            </div>
-            <div class="template-card">
-                <div class="template-icon">📁</div>
-                <h4>File Organizer</h4>
-                <p>Auto-organize files</p>
-            </div>
-            <div class="template-card">
-                <div class="template-icon">⏰</div>
-                <h4>Scheduled Tasks</h4>
-                <p>Run on any schedule</p>
-            </div>
-            <div class="template-card">
-                <div class="template-icon">🔗</div>
-                <h4>Webhook Handler</h4>
-                <p>Process events</p>
-            </div>
-            <div class="template-card">
-                <div class="template-icon">🗄️</div>
-                <h4>Database Sync</h4>
-                <p>Sync local & cloud</p>
-            </div>
-            <div class="template-card">
-                <div class="template-icon">🛡️</div>
-                <h4>Error Recovery</h4>
-                <p>Robust retry logic</p>
-            </div>
-        </div>
-        <div class="templates-cta">
-            <p style="color: var(--slate-600); font-size: 0.9375rem;">💾 All templates include full source code + step-by-step setup instructions</p>
-        </div>
-    </section>
-
-    <section class="testimonials" id="testimonials">
-        <div class="section-header">
-            <span class="section-label">Testimonials</span>
-            <h2 class="section-title">Loved by 500+ Automators</h2>
-            <p class="section-subtitle">See what professionals are saying about the playbook.</p>
-        </div>
-        <div class="testimonials-grid">
-            <div class="testimonial-card">
-                <div class="testimonial-stars">★★★★★</div>
-                <p class="testimonial-text">"This paid for itself in week one. I've automated my weekly reporting that used to take 3 hours. Now it runs every Monday morning without me."</p>
-                <div class="testimonial-author">
-                    <div class="author-avatar">SK</div>
-                    <div class="author-info">
-                        <h4>Sarah K.</h4>
-                        <p>Marketing Director</p>
-                    </div>
-                </div>
-            </div>
-            <div class="testimonial-card">
-                <div class="testimonial-stars">★★★★★</div>
-                <p class="testimonial-text">"I was skeptical about 'no-code' automation but this delivers. The web scraping templates alone saved me 5+ hours this month."</p>
-                <div class="testimonial-author">
-                    <div class="author-avatar">MR</div>
-                    <div class="author-info">
-                        <h4>Mike R.</h4>
-                        <p>Data Analyst</p>
-                    </div>
-                </div>
-            </div>
-            <div class="testimonial-card">
-                <div class="testimonial-stars">★★★★★</div>
-                <p class="testimonial-text">"Finally, a practical guide that doesn't require a CS degree. I've tried Zapier, Make, and others—this is the most comprehensive resource."</p>
-                <div class="testimonial-author">
-                    <div class="author-avatar">JL</div>
-                    <div class="author-info">
-                        <h4>Jessica L.</h4>
-                        <p>Freelance Consultant</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="trust-badges">
-            <div class="trust-badge">
-                <span>🔒</span>
-                <span>Secure Payment</span>
-            </div>
-            <div class="trust-badge">
-                <span>✓</span>
-                <span>Instant Download</span>
-            </div>
-            <div class="trust-badge">
-                <span>↩️</span>
-                <span>30-Day Guarantee</span>
-            </div>
-            <div class="trust-badge">
-                <span>💬</span>
-                <span>24/7 Support</span>
-            </div>
-        </div>
-    </section>
-
-    <section class="pricing" id="pricing">
+    <section id="pricing">
         <div class="section-header">
             <span class="section-label">Pricing</span>
             <h2 class="section-title">Simple, One-Time Pricing</h2>
             <p class="section-subtitle">No subscriptions. No hidden fees. Just pure value.</p>
         </div>
-        <div class="pricing-grid">
-            <div class="pricing-card">
-                <div class="pricing-badge">Best Value</div>
-                <h3>Complete Playbook</h3>
-                <p class="pricing-desc">Everything you need to start automating today</p>
-                <div class="price">
-                    <div class="price-amount"><span>$</span>15<span class="price-original">$49</span></div>
-                    <p class="price-compare">Less than a coffee per recipe ☕</p>
-                </div>
-                <ul class="pricing-features">
-                    <li><strong>50+ page</strong> automation playbook (PDF)</li>
-                    <li><strong>50+ proven recipes</strong> ready to use</li>
-                    <li><strong>10 production-ready</strong> code templates</li>
-                    <li><strong>Step-by-step</strong> video walkthroughs</li>
-                    <li><strong>Private Discord</strong> community access</li>
-                    <li><strong>Lifetime updates</strong> — free forever</li>
-                </ul>
-                <a href="https://gumroad.com/l/openclaw-playbook" class="pricing-cta">Get Instant Access →</a>
-                <div class="guarantee">
-                    <span>🛡️</span>
-                    <span>30-Day Money-Back Guarantee</span>
-                </div>
+        <div class="pricing-card">
+            <div class="pricing-badge">Best Value</div>
+            <h3 style="text-align: center; margin-bottom: 0.5rem;">Complete Playbook</h3>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 1.5rem;">Everything you need to start automating today</p>
+            <div class="price">
+                <div class="price-amount"><span>$</span>15<span class="price-original">$49</span></div>
             </div>
-        </div>
-    </section>
-
-    <section class="faq" id="faq">
-        <div class="section-header">
-            <span class="section-label">FAQ</span>
-            <h2 class="section-title">Frequently Asked Questions</h2>
-        </div>
-        <div class="faq-list">
-            <div class="faq-item">
-                <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
-                    <span>Do I need to know how to code?</span>
-                    <svg class="faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                </div>
-                <div class="faq-answer">
-                    <p><strong>No!</strong> The playbook is written for everyone. Recipes use natural language that anyone can understand. Code templates are provided as a bonus for those who want to customize further.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
-                    <span>What format is the playbook in?</span>
-                    <svg class="faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                </div>
-                <div class="faq-answer">
-                    <p>You get the playbook in PDF format for easy reading, plus all 10 code templates as standalone files you can use immediately.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
-                    <span>Can I use this with other automation tools?</span>
-                    <svg class="faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                </div>
-                <div class="faq-answer">
-                    <p>Absolutely! While examples use OpenClaw, the concepts apply to any platform—Zapier, Make, n8n, or custom scripts.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
-                    <span>Is there a refund policy?</span>
-                    <svg class="faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                </div>
-                <div class="faq-answer">
-                    <p>Yes. If you're not satisfied, contact us within 30 days for a full refund. No questions asked.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="final-cta" id="buy">
-        <div class="final-cta-content">
-            <h2>Ready to Reclaim 10+ Hours Every Week?</h2>
-            <p>Join 500+ professionals who've already made the switch</p>
-            <div class="final-cta-price"><span class="old">$49</span>$15</div>
-            <p class="final-cta-note">One-time payment • Lifetime access • 30-day guarantee</p>
-            <a href="https://gumroad.com/l/openclaw-playbook" class="final-cta-btn">Get Instant Access →</a>
-            <p class="final-cta-guarantee">🛡️ 30-Day Money-Back Guarantee</p>
+            <ul class="feature-list">
+                <li><strong>50+ page</strong> automation playbook (PDF)</li>
+                <li><strong>50+ proven recipes</strong> ready to use</li>
+                <li><strong>10 production-ready</strong> code templates</li>
+                <li><strong>Step-by-step</strong> video walkthroughs</li>
+                <li><strong>Private Discord</strong> community access</li>
+                <li><strong>Lifetime updates</strong> — free forever</li>
+            </ul>
+            <a href="https://gumroad.com/l/openclaw-playbook" class="btn-primary" style="display: block; text-align: center;">Get Instant Access →</a>
+            <p style="text-align: center; color: var(--text-muted); margin-top: 1.25rem; font-size: 0.875rem;">🛡️ 30-Day Money-Back Guarantee</p>
         </div>
     </section>
 
